@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tea Shop Banner - Centered (Shop Now Lower)</title>
+  <style>
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      background: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .banner {
+      width: 300px;
+      height: 260px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fffaf0, #e6f7e6);
+      font-family: Arial, sans-serif;
+      border: 1px solid #ddd;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+    }
+
+    .product {
+      position: absolute;
+      height: 140px;
+      /* 👈 set same height for all images */
+      width: auto;
+      top: 30px;
+      left: 80px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.8s, transform 0.8s;
+      object-fit: contain;
+      /* Keeps the image from stretching or cropping */
+    }
+
+
+    .product.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .logo {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 85px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 70px;
+    }
+
+    .text1,
+    .text2 {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.6s;
+    }
+
+    .text1 {
+      top: 165px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    .text2 {
+      top: 192px;
+      font-size: 16px;
+      color: #27ae60;
+    }
+
+    .text1.active,
+    .text2.active {
+      opacity: 1;
+    }
+
+    /* Shop Now button moved lower */
+    .cta {
+      position: absolute;
+      bottom: 5px;
+      /* ← lowered from 15px → 8px */
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e67e22;
+      color: #fff;
+      padding: 9px 24px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .leaf {
+      position: absolute;
+      font-size: 22px;
+      color: #27ae60;
+      opacity: 0.6;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(-100px) rotate(0deg);
+      }
+
+      to {
+        transform: translateY(300px) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="banner" onclick="alert('Shop Now clicked!')">
+    <img src="./asset/p1.png" class="product active " alt="Green Tea">
+    <img src="./asset/p2.png" class="product " alt="Green Tea">
+    <img src="./asset/p3.png" class="product" alt="Dragon Well">
+    <img src="./asset/p4.png" class="product" alt="Green Ball">
+    <img src="./asset/p5.png" class="product" alt="Jasmine">
+    <img src="./asset/p6.png" class="product" alt="Orthodox Tea">
+    <img src="./asset/p7.png" class="product" alt="Orthodox Tea">
+
+    <img src="./asset/Tea-Shop-Logo.png" class="logo" alt="Logo">
+    <img src="./asset/badge.png" class="badge" alt="Premium">
+
+    <div class="text1 active">Leaf Orthodox Tea</div>
+    <div class="text2 active">100% Natural • Premium Quality</div>
+
+    <!-- Shop Now button (now lower) -->
+    <a href="https://www.teashop.com.bd/" target="_blank" style="text-decoration: none;">
+      <div class="cta">Shop Now →</div>
+    </a>
+
+    <div class="leaf" style="top:10%;left:10%;animation:fall 12s linear infinite;">🍃</div>
+    <div class="leaf" style="top:20%;left:80%;animation:fall 15s linear 2s infinite;">🍃</div>
+    <div class="leaf" style="top:30%;left:20%;animation:fall 18s linear 4s infinite;">🍃</div>
+    <div class="leaf" style="top:15%;left:70%;animation:fall 14s linear 6s infinite;">🍃</div>
+  </div>
+
+  <script>
+    const products = [
+      { img: "./asset/p1.png", title: "BTRI Green Tea", subtitle: "Fresh • Antioxidant Rich" },
+      { img: "./asset/p2.png", title: "Dragon Well Tea", subtitle: "Smooth • Authentic" },
+      { img: "./asset/p3.png", title: "Green Ball Tea", subtitle: "Hand-Rolled • Premium" },
+      { img: "./asset/p4.png", title: "Jasmine Tea", subtitle: "Fragrant • Relaxing" },
+      { img: "./asset/p5.png", title: "Leaf Orthodox Tea", subtitle: "100% Natural • Premium" },
+      { img: "./asset/p6.png", title: "Leaf Orthodox Tea", subtitle: "100% Natural • Premium" },
+      { img: "./asset/p7.png", title: "Leaf Orthodox Tea", subtitle: "100% Natural • Premium" },
+    ];
+
+    let current = 0;
+    function rotate() {
+      document.querySelectorAll('.product, .text1, .text2').forEach(el => el.classList.remove('active'));
+      current = (current + 1) % products.length;
+      setTimeout(() => {
+        document.querySelectorAll('.product')[current].classList.add('active');
+        document.querySelector('.text1').textContent = products[current].title;
+        document.querySelector('.text2').textContent = products[current].subtitle;
+        document.querySelector('.text1').classList.add('active');
+        document.querySelector('.text2').classList.add('active');
+      }, 400);
+    }
+    setInterval(rotate, 4000);
+  </script>
+
+</body>
+
+</html>
